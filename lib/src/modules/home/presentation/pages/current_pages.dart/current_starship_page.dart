@@ -1,4 +1,5 @@
 // ignore_for_file: public_member_api_docs, sort_constructors_first
+import 'package:star_wars_app/src/core/widgets/star_wars_image.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -60,22 +61,10 @@ class _CurrentStarshipPageState extends State<CurrentStarshipPage> {
                     return SafeArea(
                         child: Container(
                       color: Colors.black,
-                      child: currentStarship.imageUrl == null
-                          ? Image.asset(
-                              'assets/images/no_image.jpg',
-                              fit: BoxFit.fitHeight,
-                            )
-                          : Image.network(
-                              currentStarship.imageUrl!,
-                              // fit: BoxFit.cover,
-                              errorBuilder: (context, error, stackTrace) {
-                                return Image.asset(
-                                  'assets/images/no_image.jpg',
-                                  fit: BoxFit.fitHeight,
-                                  alignment: Alignment.center,
-                                );
-                              },
-                            ),
+                      child: StarWarsImage(
+                               url: currentStarship.imageUrl,
+                               fit: BoxFit.fitHeight,
+                             ),
                     ));
                   }),
                 ),

@@ -1,3 +1,4 @@
+import 'package:star_wars_app/src/core/widgets/star_wars_image.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -53,16 +54,12 @@ class _CurrentVehiclePageState extends State<CurrentVehiclePage> {
                     child: Stack(
                       children: [
                         Center(
-                          child: currentVehicle.imageUrl == null
-                              ? Image.asset(
-                                  'assets/images/default_vehicle_image.png',
-                                  scale: 6,
-                                )
-                              : Image.network(
-                                  '${currentVehicle.imageUrl}',
-                                  // scale: 4,
-                                  // fit: BoxFit.fitHeight,
-                                ),
+                          child: StarWarsImage(
+                                   url: currentVehicle.imageUrl,
+                                   fallbackAsset: 'assets/images/default_vehicle_image.png',
+                                   fit: null,
+                                   fallbackScale: 6,
+                                 ),
                         ),
                         Positioned(
                           left: 8,

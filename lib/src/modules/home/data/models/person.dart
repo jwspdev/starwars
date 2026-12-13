@@ -1,3 +1,4 @@
+import 'package:star_wars_app/src/core/utils/constants.dart';
 import 'package:star_wars_app/src/core/utils/extensions/string_extensions.dart';
 import 'package:star_wars_app/src/modules/home/domain/entities/person_entity.dart';
 
@@ -21,8 +22,7 @@ class Person extends PersonEntity {
   factory Person.fromJson(Map<String, dynamic> json) {
     String id = json['url'].toString().getIdFromUrl();
     String uniqueId = "person_$id";
-    var imageUrl =
-        'https://firebasestorage.googleapis.com/v0/b/star-wars-project-deae7.appspot.com/o/$uniqueId.jpeg?alt=media&token=99bbd36a-e9b2-4244-b325-45e11ceadb9d';
+    var imageUrl = buildImageUrl(uniqueId);
     return Person(
         uniqueId: uniqueId,
         name: json['name'],

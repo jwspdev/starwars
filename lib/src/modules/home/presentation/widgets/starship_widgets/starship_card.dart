@@ -1,4 +1,5 @@
 // ignore_for_file: public_member_api_docs, sort_constructors_first
+import 'package:star_wars_app/src/core/widgets/star_wars_image.dart';
 import 'package:flutter/material.dart';
 import 'package:star_wars_app/src/core/widgets/styles/custom_text_styles.dart';
 
@@ -26,18 +27,9 @@ class StarshipCard extends StatelessWidget {
               SizedBox(
                 width: 88,
                 height: 88,
-                child: starship.imageUrl == null
-                    ? Image.asset('assets/images/no_image.jpg')
-                    : Image.network(
-                        starship.imageUrl!,
-                        errorBuilder: (context, error, stackTrace) {
-                          return Image.asset(
-                            'assets/images/no_image.jpg',
-                            fit: BoxFit.cover,
-                            alignment: Alignment.center,
-                          );
-                        },
-                      ),
+                child: StarWarsImage(
+                         url: starship.imageUrl,
+                       ),
               ),
               Padding(
                 padding: const EdgeInsets.all(8.0),

@@ -1,4 +1,5 @@
 // ignore_for_file: public_member_api_docs, sort_constructors_first
+import 'package:star_wars_app/src/core/widgets/star_wars_image.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -63,28 +64,9 @@ class RelatedPeopleContainer extends StatelessWidget {
                       child: Column(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
-                            currentPerson.imageUrl == null
-                                ? ClipRRect(
-                                    borderRadius: const BorderRadius.only(
-                                        topLeft: Radius.circular(8),
-                                        topRight: Radius.circular(8)),
-                                    child: Image.asset(
-                                      'assets/images/no_image.jpg',
-                                      fit: BoxFit.cover,
-                                      alignment: Alignment.center,
-                                    ))
-                                : Image.network(
-                                    '${currentPerson.imageUrl}',
-                                    fit: BoxFit.cover,
-                                    alignment: Alignment.center,
-                                    errorBuilder: (context, error, stackTrace) {
-                                      return Image.asset(
-                                        'assets/images/no_image.jpg',
-                                        fit: BoxFit.cover,
-                                        alignment: Alignment.center,
-                                      );
-                                    },
-                                  ),
+                            StarWarsImage(
+                              url: currentPerson.imageUrl,
+                            ),
                             Column(
                               children: [
                                 Text(

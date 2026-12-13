@@ -1,3 +1,4 @@
+import 'package:star_wars_app/src/core/widgets/star_wars_image.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -44,32 +45,14 @@ class RelatedFilmsContainer extends StatelessWidget {
                           SizedBox(
                             height: 140,
                             width: 140,
-                            child: films[index].imageUrl == null
-                                ? ClipRRect(
-                                    borderRadius: const BorderRadius.all(
-                                        Radius.circular(8)),
-                                    child: films[index].imageUrl == null
-                                        ? Image.asset(
-                                            'assets/images/no_image.jpg',
-                                            fit: BoxFit.cover,
-                                            width: double.infinity,
-                                          )
-                                        : Image.network(
-                                            '${films[index].imageUrl}',
-                                            fit: BoxFit.cover,
-                                            width: double.infinity,
-                                            errorBuilder:
-                                                (context, error, stackTrace) {
-                                              return Image.asset(
-                                                'assets/images/no_image.jpg',
-                                                fit: BoxFit.cover,
-                                                width: double.infinity,
-                                                alignment: Alignment.center,
-                                              );
-                                            },
-                                          ),
-                                  )
-                                : Image.network(films[index].imageUrl!),
+                            child: ClipRRect(
+                              borderRadius:
+                                  const BorderRadius.all(Radius.circular(8)),
+                              child: StarWarsImage(
+                                url: films[index].imageUrl,
+                                width: double.infinity,
+                              ),
+                            ),
                           ),
                           Padding(
                             padding: const EdgeInsets.all(8.0),

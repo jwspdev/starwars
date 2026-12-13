@@ -1,3 +1,4 @@
+import 'package:star_wars_app/src/core/widgets/star_wars_image.dart';
 import 'package:flutter/material.dart';
 import 'package:star_wars_app/src/core/widgets/styles/custom_text_styles.dart';
 import 'package:star_wars_app/src/modules/home/domain/entities/vehicle_entity.dart';
@@ -51,16 +52,10 @@ class VehicleCard extends StatelessWidget {
               SizedBox(
                 width: 88,
                 height: 88,
-                child: vehicle.imageUrl == null
-                    ? Image.asset('assets/images/no_image.jpg')
-                    : Image.network(
-                        vehicle.imageUrl!,
-                        errorBuilder: (context, error, stackTrace) {
-                          return Image.asset(
-                            'assets/images/no_image.jpg',
-                          );
-                        },
-                      ),
+                child: StarWarsImage(
+                         url: vehicle.imageUrl,
+                         fit: null,
+                       ),
               )
             ],
           )),

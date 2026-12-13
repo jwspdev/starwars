@@ -1,5 +1,7 @@
+import 'package:star_wars_app/src/core/widgets/star_wars_image.dart';
 import 'dart:async';
 
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:star_wars_app/src/core/widgets/styles/custom_text_styles.dart';
 import 'package:star_wars_app/src/modules/home/domain/entities/film_entity.dart';
@@ -65,6 +67,7 @@ class _FilmCarouselState extends State<FilmCarousel>
               setState(() {
                 _pageNo = index;
               });
+              _precacheFilm(index + 1);
             },
             itemBuilder: (_, index) {
               return AnimatedBuilder(
@@ -103,6 +106,15 @@ class _FilmCarouselState extends State<FilmCarousel>
     );
   }
 
+  /// Starts loading the next film's image before it scrolls into view.
+  void _precacheFilm(int index) {
+    if (index >= widget.films.length) return;
+    final url = widget.films[index].imageUrl;
+    if (url != null) {
+      precacheImage(CachedNetworkImageProvider(url), context);
+    }
+  }
+
   Widget _buildFilmContainer(FilmEntity film) {
     return Container(
         margin: const EdgeInsets.only(right: 12, left: 12, top: 6, bottom: 6),
@@ -112,25 +124,10 @@ class _FilmCarouselState extends State<FilmCarousel>
           children: [
             ClipRRect(
               borderRadius: BorderRadius.circular(24),
-              child: film.imageUrl == null
-                  ? Image.asset(
-                      'assets/images/no_image.jpg',
-                      fit: BoxFit.cover,
-                      width: double.infinity,
-                    )
-                  : Image.network(
-                      '${film.imageUrl}',
-                      fit: BoxFit.cover,
-                      width: double.infinity,
-                      errorBuilder: (context, error, stackTrace) {
-                        return Image.asset(
-                          'assets/images/no_image.jpg',
-                          fit: BoxFit.cover,
-                          width: double.infinity,
-                          alignment: Alignment.center,
-                        );
-                      },
-                    ),
+              child: StarWarsImage(
+                       url: film.imageUrl,
+                       width: double.infinity,
+                     ),
             ),
             Align(
               alignment: Alignment.bottomCenter,

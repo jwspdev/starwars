@@ -1,3 +1,4 @@
+import 'package:star_wars_app/src/core/widgets/star_wars_image.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -100,24 +101,9 @@ class _RateFilmsPageState extends State<RateFilmsPage> {
                         ),
                         child: ClipRRect(
                           borderRadius: BorderRadius.circular(16),
-                          child: films[i].imageUrl == null
-                              ? Image.asset(
-                                  'assets/images/no_image.jpg',
-                                  fit: BoxFit.cover,
-                                  width: double.infinity,
-                                )
-                              : Image.network(
-                                  '${films[i].imageUrl}',
-                                  fit: BoxFit.cover,
-                                  alignment: Alignment.center,
-                                  errorBuilder: (context, error, stackTrace) {
-                                    return Image.asset(
-                                      'assets/images/no_image.jpg',
-                                      fit: BoxFit.cover,
-                                      alignment: Alignment.center,
-                                    );
-                                  },
-                                ),
+                          child: StarWarsImage(
+                                   url: films[i].imageUrl,
+                                 ),
                         )),
                     const SizedBox(
                       width: 12,
